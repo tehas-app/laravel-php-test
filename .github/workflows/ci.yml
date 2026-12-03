@@ -25,6 +25,10 @@ jobs:
                   extensions: sqlite3, pdo_sqlite, mbstring
                   coverage: none
 
+            # The tests carry their own settings in phpunit.xml; the boot still reads the file.
+            - name: Create the environment file
+              run: cp .env.example .env
+
             - name: Install dependencies
               run: composer install --no-interaction --prefer-dist --no-progress
 
